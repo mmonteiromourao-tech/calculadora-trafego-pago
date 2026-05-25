@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Campanhas — Meta & Google Ads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  /* ── Intercom canvas tokens ── */
+  --canvas:#f5f1ec;
+  --surface-1:#ffffff;
+  --surface-2:#ebe7e1;
+  --hairline:#d3cec6;
+  --hairline-soft:#ebe7e1;
+  --ink:#111111;
+  --ink-muted:#626260;
+  --ink-subtle:#7b7b78;
+  --ink-tertiary:#9c9fa5;
+  --fin:#ff5600;
+  --fin-d:rgba(255,86,0,0.07);
+  --fin-bd:rgba(255,86,0,0.22);
+
+  /* ── JS compat aliases ── */
+  --bg:var(--canvas);
+  --c1:var(--surface-1);
+  --c2:var(--canvas);
+  --c3:var(--surface-2);
+  --c4:var(--hairline);
+  --t1:var(--ink);
+  --t2:var(--ink-muted);
+  --t3:var(--ink-tertiary);
+  --bd:var(--hairline);
+  --bd2:var(--hairline);
+
+  /* Lime → Fin orange (Meta accent) */
+  --lime:var(--fin);
+  --lime-d:var(--fin-d);
+  --lime-bd:var(--fin-bd);
+  --lime-fg:#ffffff;
+
+  /* Semantic */
+  --green:#15803d;
+  --green-bg:rgba(21,128,61,0.06);
+  --green-bd:rgba(21,128,61,0.2);
+  --red:#b91c1c;
+  --red-bg:rgba(185,28,28,0.05);
+  --red-bd:rgba(185,28,28,0.18);
+  --yellow:#b45309;
+  --yellow-bg:rgba(180,83,9,0.05);
+  --yellow-bd:rgba(180,83,9,0.18);
+
+  /* Meta */
+  --blue:#1877f2;
+  --blue-l:#1877f2;
+  --blue-bg:rgba(24,119,242,0.06);
+  --blue-bd:rgba(24,119,242,0.18);
+
+  /* Google */
+  --gb:#4285f4;
+  --gb-l:#4285f4;
+  --gb-bg:rgba(66,133,244,0.06);
+  --gb-bd:rgba(66,133,244,0.18);
+  --gg:#34a853;
+  --gg-bg:rgba(52,168,83,0.07);
+  --gg-bd:rgba(52,168,83,0.2);
+  --gy:#d97706;
+  --gy-bg:rgba(217,119,6,0.07);
+  --gy-bd:rgba(217,119,6,0.2);
+  --gr:#c41c1c;
+  --gr-bg:rgba(196,28,28,0.06);
+  --gr-bd:rgba(196,28,28,0.18);
+
+  --r:12px;--rs:8px;--rl:9999px;
+}
+
+body{
+  font-family:'Instrument Sans',system-ui,sans-serif;
+  background:var(--canvas);
+  color:var(--ink);
+  min-height:100vh;
+  padding-bottom:100px;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── HEADER ── */
+.hdr{
+  border-bottom:1px solid var(--hairline);
+  padding:64px 24px 52px;
+  text-align:center;
+}
+
+.hdr-title{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(30px,5vw,54px);
+  font-weight:800;
+  letter-spacing:-.03em;
+  line-height:1.06;
+  color:var(--ink);
+  margin-bottom:14px;
+}
+.hdr-title .hi{color:var(--fin)}
+
+.hdr-sub{
+  font-size:15px;color:var(--ink-muted);
+  max-width:480px;margin:0 auto;line-height:1.65;font-weight:400;
+}
+
+/* ── TAB SWITCHER ── */
+.tab-wrap{
+  max-width:540px;margin:28px auto 0;padding:0 20px;
+}
+.tab-inner{
+  position:relative;display:flex;
+  background:var(--surface-2);
+  border:1px solid var(--hairline);
+  border-radius:var(--rl);padding:4px;gap:0;
+}
+.tab-pill{
+  position:absolute;top:4px;bottom:4px;
+  width:calc(50% - 4px);left:4px;
+  background:var(--surface-1);
+  border:1px solid var(--hairline);
+  border-radius:9999px;
+  box-shadow:0 1px 4px rgba(0,0,0,0.07);
+  transition:left .35s cubic-bezier(.4,0,.2,1);
+  pointer-events:none;
+}
+.tab-btn{
+  position:relative;z-index:1;flex:1;
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;background:transparent;border:none;
+  border-radius:9999px;cursor:pointer;
+  color:var(--ink-muted);transition:color .2s;text-align:left;
+}
+.tab-btn.active{color:var(--ink)}
+.tb-mark{
+  width:28px;height:28px;border-radius:7px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:900;
+}
+.tb-mark-m{background:#1877f2;color:#fff}
+.tb-mark-g{background:#fff;border:1px solid var(--hairline);color:#4285f4;font-family:Arial,sans-serif}
+.tb-info{display:flex;flex-direction:column}
+.tb-name{font-size:13px;font-weight:600;line-height:1.2}
+.tb-sub{font-size:10px;opacity:.65;margin-top:2px;font-weight:500}
+
+/* ── PANELS ── */
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* ── LAYOUT ── */
+.wrap{
+  max-width:1060px;margin:0 auto;
+  padding:28px 20px 0;
+  display:grid;grid-template-columns:380px 1fr;gap:20px;align-items:start;
+}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}}
+
+/* ── CARD ── */
+.card{
+  background:var(--surface-1);
+  border:1px solid var(--hairline);
+  border-radius:var(--r);overflow:hidden;
+}
+.card-hd{
+  padding:16px 20px 14px;border-bottom:1px solid var(--hairline);
+  display:flex;align-items:center;gap:10px;
+}
+.card-ico{
+  width:28px;height:28px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;
+}
+.ico-lime{background:var(--fin-d);border:1px solid var(--fin-bd)}
+.ico-blue{background:var(--blue-bg);border:1px solid var(--blue-bd)}
+.ico-gb{background:var(--gb-bg);border:1px solid var(--gb-bd)}
+.ico-gg{background:var(--gg-bg);border:1px solid var(--gg-bd)}
+.ico-dim{background:var(--surface-2);border:1px solid var(--hairline)}
+.card-title{font-size:13px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.card-sub{font-size:11px;color:var(--ink-tertiary);margin-top:1px;font-weight:500}
+.card-body{padding:20px}
+
+/* ── FORM ── */
+.fg{margin-bottom:16px}.fg:last-child{margin-bottom:0}
+.lbl{
+  display:block;font-size:11px;font-weight:600;color:var(--ink-muted);
+  margin-bottom:6px;letter-spacing:.04em;text-transform:uppercase;
+}
+.lbl em{text-transform:none;font-style:normal;font-weight:400;letter-spacing:0;color:var(--ink-tertiary)}
+
+.inp-wrap{position:relative}
+.pfx,.sfx{
+  position:absolute;top:50%;transform:translateY(-50%);
+  font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;
+  color:var(--ink-tertiary);pointer-events:none;
+}
+.pfx{left:12px}.sfx{right:12px}
+
+input[type=number]{
+  width:100%;background:var(--surface-1);
+  border:1px solid var(--hairline);
+  border-radius:var(--rs);color:var(--ink);
+  font-family:'Instrument Sans',sans-serif;font-size:15px;font-weight:500;
+  padding:10px 12px;outline:none;
+  transition:border-color .15s,box-shadow .15s;
+  -moz-appearance:textfield;
+}
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
+input[type=number].has-pfx{padding-left:30px}
+input[type=number].has-sfx{padding-right:52px}
+input[type=number]:focus{
+  border-color:var(--ink);
+  box-shadow:0 0 0 3px rgba(17,17,17,.08);
+}
+.g-panel input[type=number]:focus{
+  border-color:var(--gb);
+  box-shadow:0 0 0 3px rgba(66,133,244,.1);
+}
+input[type=number]::placeholder{color:var(--ink-tertiary);font-weight:400}
+
+/* Segment toggle */
+.seg{
+  display:flex;background:var(--surface-2);border:1px solid var(--hairline);
+  border-radius:var(--rs);padding:3px;margin-bottom:10px;gap:2px;
+}
+.seg button{
+  flex:1;background:transparent;border:none;
+  color:var(--ink-muted);font-family:'Instrument Sans',sans-serif;
+  font-size:12px;font-weight:500;padding:6px 8px;
+  border-radius:6px;cursor:pointer;transition:all .18s;
+}
+.seg button.on{
+  background:var(--surface-1);
+  border:1px solid var(--hairline);
+  color:var(--ink);
+  box-shadow:0 1px 3px rgba(0,0,0,0.07);
+}
+.g-panel .seg button.on{background:var(--surface-1);border:1px solid var(--hairline);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,0.07)}
+
+/* Range slider */
+.rng-row{display:flex;align-items:center;gap:12px;margin-top:8px}
+.rng-pct{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:22px;font-weight:700;
+  color:var(--fin);min-width:52px;text-align:right;letter-spacing:-.03em;
+}
+.g-panel .rng-pct{color:var(--gb)}
+input[type=range]{
+  flex:1;height:3px;appearance:none;
+  background:var(--hairline);border-radius:2px;outline:none;
+}
+input[type=range]::-webkit-slider-thumb{
+  appearance:none;width:16px;height:16px;
+  background:var(--fin);border-radius:50%;
+  cursor:pointer;transition:transform .15s,box-shadow .15s;
+  border:2px solid var(--surface-1);
+}
+input[type=range]::-webkit-slider-thumb:hover{
+  transform:scale(1.15);box-shadow:0 0 0 5px rgba(255,86,0,.15);
+}
+.g-panel input[type=range]::-webkit-slider-thumb{background:var(--gb);border-color:var(--surface-1)}
+.g-panel input[type=range]::-webkit-slider-thumb:hover{box-shadow:0 0 0 5px rgba(66,133,244,.15)}
+
+.chip-hint{
+  margin-top:8px;padding:8px 11px;background:var(--surface-2);
+  border:1px solid var(--hairline);border-radius:var(--rs);
+  font-size:12px;color:var(--ink-muted);
+  display:flex;align-items:center;gap:6px;
+}
+.chip-hint .ch-val{
+  font-weight:700;color:var(--fin);font-size:13px;
+}
+.g-panel .chip-hint .ch-val{color:var(--gb)}
+
+.info-strip{
+  margin-top:8px;padding:9px 11px;
+  background:var(--surface-2);border:1px solid var(--hairline);border-radius:var(--rs);
+  display:flex;align-items:flex-start;gap:8px;
+  font-size:12px;color:var(--ink-muted);line-height:1.5;
+}
+.info-strip .is-ico{font-size:14px;flex-shrink:0;margin-top:1px}
+
+/* ── BUTTONS ── */
+.btn-cta{
+  width:100%;margin-top:8px;
+  background:var(--ink);color:#ffffff;
+  font-family:'Instrument Sans',sans-serif;font-size:14px;font-weight:600;
+  height:44px;border:none;border-radius:var(--rs);
+  cursor:pointer;letter-spacing:.01em;
+  transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-cta:hover{
+  background:#2a2a2a;
+  transform:translateY(-1px);
+  box-shadow:0 4px 16px rgba(0,0,0,.14);
+}
+.btn-cta:active{transform:translateY(0)}
+#panel-meta .btn-cta{background:var(--fin)}
+#panel-meta .btn-cta:hover{background:#e64d00;box-shadow:0 4px 16px rgba(255,86,0,.22)}
+
+/* ── RESULTS ── */
+.results{display:flex;flex-direction:column;gap:14px}
+
+.empty-state{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:64px 24px;text-align:center;
+}
+.es-icon{
+  width:56px;height:56px;border-radius:14px;
+  background:var(--surface-2);border:1px solid var(--hairline);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:14px;
+}
+.empty-state p{font-size:13px;color:var(--ink-muted);max-width:220px;line-height:1.55}
+
+/* ── STATUS BANNER ── */
+.sbanner{
+  border-radius:var(--r);padding:14px 18px;
+  border:1px solid;border-left:3px solid;
+  display:flex;align-items:flex-start;gap:14px;
+  background:var(--surface-1);
+}
+.sbanner.ok{
+  background:var(--green-bg);
+  border-color:var(--green-bd);border-left-color:var(--green);
+}
+.sbanner.warn{
+  background:var(--red-bg);
+  border-color:var(--red-bd);border-left-color:var(--red);
+}
+.sbanner.block{
+  background:var(--yellow-bg);
+  border-color:var(--yellow-bd);border-left-color:var(--yellow);
+}
+.s-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.s-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px;line-height:1.3}
+.s-desc{font-size:12px;color:var(--ink-muted);line-height:1.55}
+
+/* ── METRICS ── */
+.mrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mrow2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+
+.mc{
+  background:var(--surface-1);border:1px solid var(--hairline);
+  border-radius:var(--r);padding:16px 18px;position:relative;overflow:hidden;
+}
+.mc-lbl{
+  font-size:10px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.07em;color:var(--ink-tertiary);margin-bottom:10px;
+}
+.mc-val{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(18px,3vw,28px);
+  font-weight:700;letter-spacing:-.03em;
+  color:var(--ink);line-height:1;
+}
+/* color variants (used by JS) */
+.mc-val.c-blue,.mc-val.c-lime{color:var(--fin)}
+.mc-val.c-green{color:var(--green)}
+.mc-val.c-red{color:var(--red)}
+.mc-val.c-yellow{color:var(--yellow)}
+.mc-val.c-gb{color:var(--gb)}
+.mc-val.c-gg{color:var(--gg)}
+.mc-val.c-gr{color:var(--gr)}
+.mc-val.c-gy{color:var(--gy)}
+.mc-hint{font-size:10px;color:var(--ink-tertiary);margin-top:6px;font-weight:500}
+
+/* ── VIABILITY BAR ── */
+.vbar-wrap{
+  background:var(--surface-1);border:1px solid var(--hairline);
+  border-radius:var(--r);padding:16px 20px;
+}
+.vbar-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.vbar-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted)}
+.vbar-nums{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:14px;font-weight:700;
+  color:var(--ink);letter-spacing:-.02em;
+}
+.vbar-track{height:5px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+.vbar-fill{height:100%;border-radius:3px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.vbar-fill.ok{background:linear-gradient(90deg,var(--fin),#ff7300)}
+.g-panel .vbar-fill.ok{background:linear-gradient(90deg,var(--gg),#4ade80)}
+.vbar-fill.warn{background:linear-gradient(90deg,var(--red),#dc2626)}
+.vbar-dots{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap}
+.dot-slot{
+  width:20px;height:20px;border-radius:4px;
+  display:flex;align-items:center;justify-content:center;font-size:9px;
+  font-weight:700;
+}
+.dot-ok{background:var(--fin-d);border:1px solid var(--fin-bd);color:var(--fin)}
+.g-panel .dot-ok{background:var(--gg-bg);border:1px solid var(--gg-bd);color:var(--gg)}
+.dot-warn{background:var(--red-bg);border:1px solid var(--red-bd);color:var(--red)}
+.dot-avail{background:var(--surface-2);border:1px solid var(--hairline);color:var(--ink-tertiary)}
+
+/* ── SMART BIDDING HEALTH METER ── */
+.sbhm{background:var(--surface-1);border:1px solid var(--hairline);border-radius:var(--r);padding:16px 20px}
+.sbhm-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sbhm-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted)}
+.sbhm-badge{
+  font-size:10px;font-weight:600;padding:3px 10px;
+  border-radius:100px;border:1px solid;letter-spacing:.04em;text-transform:uppercase;
+}
+.sbhm-badge.ok{background:var(--gg-bg);color:var(--gg);border-color:var(--gg-bd)}
+.sbhm-badge.warn{background:var(--gy-bg);color:var(--gy);border-color:var(--gy-bd)}
+.sbhm-badge.bad{background:var(--gr-bg);color:var(--gr);border-color:var(--gr-bd)}
+.sbhm-track{height:5px;background:var(--surface-2);border-radius:3px;position:relative;overflow:visible;margin-bottom:20px}
+.sbhm-fill{height:100%;border-radius:3px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.sbhm-fill.ok{background:linear-gradient(90deg,var(--gg),#29c766)}
+.sbhm-fill.warn{background:linear-gradient(90deg,var(--gy),#f59e0b)}
+.sbhm-fill.bad{background:linear-gradient(90deg,var(--gr),#dc2626)}
+.sbhm-marker{
+  position:absolute;top:-5px;width:2px;height:15px;
+  background:var(--hairline);border-radius:1px;
+  transition:left .5s cubic-bezier(.4,0,.2,1);
+}
+.sbhm-marker::after{
+  content:attr(data-lbl);position:absolute;top:-15px;
+  left:50%;transform:translateX(-50%);
+  font-size:8px;color:var(--ink-muted);white-space:nowrap;
+  font-family:'JetBrains Mono',monospace;
+}
+.sbhm-axis{
+  display:flex;justify-content:space-between;
+  font-size:9px;color:var(--ink-tertiary);margin-top:-14px;
+  font-family:'JetBrains Mono',monospace;
+}
+.sbhm-scenarios{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sbhm-sc{background:var(--surface-2);border:1px solid var(--hairline);border-radius:var(--rs);padding:10px 12px}
+.sbhm-sc-lbl{font-size:9px;color:var(--ink-tertiary);margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.sbhm-sc-val{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:700;letter-spacing:-.03em}
+.sbhm-sc-sub{font-size:10px;color:var(--ink-tertiary);margin-top:3px}
+.sbhm-desc{
+  font-size:12px;color:var(--ink-muted);line-height:1.6;
+  margin-top:12px;padding-top:12px;border-top:1px solid var(--hairline);
+}
+.sbhm-desc strong{color:var(--ink)}
+
+/* ── BREAKDOWN TABLE ── */
+.bt{width:100%;border-collapse:collapse;font-size:12px}
+.bt th{
+  text-align:left;padding:8px 16px;
+  font-size:9px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--ink-tertiary);
+  border-bottom:1px solid var(--hairline);
+}
+.bt th:last-child{text-align:right}
+.bt td{padding:10px 16px;border-bottom:1px solid var(--hairline);color:var(--ink-muted)}
+.bt td:last-child{text-align:right;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;font-family:'JetBrains Mono',monospace;font-size:12px}
+.bt tr:last-child td{border-bottom:none}
+/* Highlight rows */
+.bt .hl td{background:rgba(255,86,0,.04)}.bt .hl td:last-child{color:var(--fin)}
+.bt .hlg td{background:var(--gb-bg)}.bt .hlg td:last-child{color:var(--gb)}
+.bt .hl2 td{background:rgba(21,128,61,.04)}.bt .hl2 td:last-child{color:var(--green)}
+.bt .hl2g td{background:rgba(52,168,83,.04)}.bt .hl2g td:last-child{color:var(--gg)}
+.bt .hlr td{background:rgba(185,28,28,.04)}.bt .hlr td:last-child{color:var(--red)}
+.bt .hlrg td{background:rgba(196,28,28,.04)}.bt .hlrg td:last-child{color:var(--gr)}
+.bt .hly td{background:var(--gy-bg)}.bt .hly td:last-child{color:var(--gy)}
+.formula{font-size:10px;color:var(--ink-tertiary);font-family:'JetBrains Mono',monospace}
+
+/* ── ALERT ── */
+.alert-box,.alert-box-g{
+  background:var(--surface-1);border-radius:var(--r);overflow:hidden;
+  border:1px solid;border-left:3px solid;
+}
+.alert-box{border-color:var(--red-bd);border-left-color:var(--red)}
+.alert-box-g{border-color:var(--gr-bd);border-left-color:var(--gr)}
+.alert-hd,.alert-hd-g{
+  padding:12px 18px;display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid var(--hairline);
+}
+.alert-hd{background:var(--red-bg)}
+.alert-hd-g{background:var(--gr-bg)}
+.alert-hd-title{font-size:12px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:.04em}
+.alert-hd-title-g{font-size:12px;font-weight:600;color:var(--gr);text-transform:uppercase;letter-spacing:.04em}
+.alert-body{padding:18px}
+.alert-txt{font-size:13px;color:var(--ink-muted);line-height:1.65;margin-bottom:16px}
+.alert-txt strong{color:var(--ink)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{
+  background:var(--surface-2);border:1px solid var(--hairline);
+  border-radius:var(--rs);padding:12px 14px;display:flex;gap:12px;
+}
+.opt-n,.opt-n-g{
+  width:22px;height:22px;flex-shrink:0;border-radius:5px;
+  font-size:10px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.opt-n{background:var(--blue-bg);border:1px solid var(--blue-bd);color:var(--blue)}
+.opt-n-g{background:var(--gb-bg);border:1px solid var(--gb-bd);color:var(--gb)}
+.opt-title{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.opt-txt{font-size:12px;color:var(--ink-muted);line-height:1.55}
+.opt-txt strong{color:var(--ink)}
+
+/* ── METHODOLOGY ── */
+.mwrap{max-width:1060px;margin:20px auto 0;padding:0 20px}
+.method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.mi{display:flex;gap:12px}
+.mi-num,.mi-num-g{
+  width:26px;height:26px;flex-shrink:0;border-radius:6px;
+  font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.mi-num{background:var(--fin-d);border:1px solid var(--fin-bd);color:var(--fin)}
+.mi-num-g{background:var(--gb-bg);border:1px solid var(--gb-bd);color:var(--gb)}
+.mi h4{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.mi p{font-size:12px;color:var(--ink-muted);line-height:1.45}
+
+/* ── FOOTER ── */
+.page-footer{
+  text-align:center;padding:48px 20px 0;
+  font-size:11px;color:var(--ink-tertiary);
+  font-family:'JetBrains Mono',monospace;letter-spacing:.02em;
+}
+
+/* ── UTILS ── */
+.hidden{display:none!important}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fadein{animation:fadein .3s ease forwards}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.85)}}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--surface-2)}
+::-webkit-scrollbar-thumb{background:var(--hairline);border-radius:3px}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <h1 class="hdr-title">Calculadora de<br><span class="hi">Estrutura</span> de Campanhas</h1>
+  <p class="hdr-sub">Descubra quantas campanhas seu orçamento suporta no Meta Ads e Google Ads sem fragmentar o aprendizado da IA.</p>
+</div>
+
+<!-- TAB SWITCHER -->
+<div class="tab-wrap">
+  <div class="tab-inner">
+    <div class="tab-pill" id="tab-pill"></div>
+    <button id="tab-meta" class="tab-btn active" onclick="switchTab('meta')">
+      <span class="tb-mark tb-mark-m"><svg width="20" height="12" viewBox="0 0 52 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M26 15C26 8 21.5 3 15.5 3C9 3 4 9 4 15C4 21 9 27 15.5 27C21.5 27 26 22 26 15Z" fill="white"/><path d="M26 15C26 8 30.5 3 36.5 3C43 3 48 9 48 15C48 21 43 27 36.5 27C30.5 27 26 22 26 15Z" fill="white" fill-opacity="0.75"/></svg></span>
+      <span class="tb-info"><span class="tb-name">Meta Ads</span><span class="tb-sub">Motor Andrômeda</span></span>
+    </button>
+    <button id="tab-google" class="tab-btn" onclick="switchTab('google')">
+      <span class="tb-mark tb-mark-g"><svg width="16" height="16" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M24 9.5c3.5 0 6.7 1.2 9.2 3.2l6.9-6.9C36 2.4 30.4 0 24 0 14.6 0 6.5 5.4 2.5 13.3l8 6.2C12.4 13 17.8 9.5 24 9.5z" fill="#EA4335"/><path d="M46.9 24.5c0-1.6-.1-3.1-.4-4.5H24v8.6h12.8c-.9 4.5-3.8 7.7-7.8 9.6v6.2h7.8c5-4.1 8.1-10.2 8.1-18.7z" fill="#4285F4"/><path d="M10.5 28.6A14.9 14.9 0 0 1 9.5 24c0-1.6.3-3.1.7-4.5L2.2 13.3A24 24 0 0 0 0 24c0 3.8.9 7.4 2.5 10.7l8-6.1z" fill="#FBBC04"/><path d="M24 48c6.5 0 11.9-2.1 15.8-5.7L32 36.1c-2.2 1.4-4.9 2.3-8 2.3a14.5 14.5 0 0 1-13.5-9.8l-8 6.2C6.5 42.6 14.6 48 24 48z" fill="#34A853"/></svg></span>
+      <span class="tb-info"><span class="tb-name">Google Ads</span><span class="tb-sub">Smart Bidding · Pesquisa</span></span>
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════ PANEL META ═══════════════ -->
+<div id="panel-meta" class="tab-panel active">
+<div class="wrap">
+  <div>
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-ico ico-lime">⚙️</div>
+        <div><div class="card-title">Dados do Negócio</div><div class="card-sub">Conjuntos de anúncio simultâneos</div></div>
+      </div>
+      <div class="card-body">
+        <div class="fg">
+          <label class="lbl">Orçamento Mensal</label>
+          <div class="inp-wrap"><span class="pfx">R$</span>
+            <input type="number" id="orcamento" class="has-pfx" min="1" step="100" placeholder="5000" oninput="live()">
+          </div>
+        </div>
+        <div class="fg">
+          <label class="lbl">Ticket Médio do Produto</label>
+          <div class="inp-wrap"><span class="pfx">R$</span>
+            <input type="number" id="ticket" class="has-pfx" min="1" step="10" placeholder="297" oninput="live()">
+          </div>
+        </div>
+        <div class="fg">
+          <label class="lbl">Meta de CPA <em>— custo por aquisição aceito</em></label>
+          <div class="seg">
+            <button id="btn-pct" class="on" onclick="setMode('pct')">% do Ticket Médio</button>
+            <button id="btn-fix" onclick="setMode('fix')">Valor Fixo em R$</button>
+          </div>
+          <div id="pct-group">
+            <div class="rng-row">
+              <input type="range" id="cpa-pct" min="5" max="60" value="20" step="1" oninput="syncRange();live()">
+              <div class="rng-pct" id="pct-lbl">20%</div>
+            </div>
+            <div class="chip-hint">CPA calculado: <span class="ch-val" id="cpa-display">—</span></div>
+          </div>
+          <div id="fix-group" class="hidden">
+            <div class="inp-wrap" style="margin-top:6px"><span class="pfx">R$</span>
+              <input type="number" id="cpa-fix" class="has-pfx" min="1" step="1" placeholder="60" oninput="live()">
+            </div>
+          </div>
+        </div>
+        <div class="fg">
+          <label class="lbl">Conjuntos Desejados <em>— simultâneos</em></label>
+          <div class="inp-wrap">
+            <input type="number" id="produtos" min="1" max="50" step="1" placeholder="4" oninput="live()" style="padding-right:65px">
+            <span class="sfx">conjuntos</span>
+          </div>
+        </div>
+        <button class="btn-cta" onclick="calcular()">Calcular estrutura →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="results">
+    <div id="empty" class="card">
+      <div class="empty-state">
+        <div class="es-icon">📊</div>
+        <p>Preencha os dados ao lado para ver a análise completa da estrutura.</p>
+      </div>
+    </div>
+    <div id="rc" class="hidden">
+      <div id="sbanner" class="sbanner ok">
+        <div class="s-icon" id="s-icon">✅</div>
+        <div><div class="s-title" id="s-title">—</div><div class="s-desc" id="s-desc">—</div></div>
+      </div>
+      <div class="mrow">
+        <div class="mc"><div class="mc-lbl">Orç. Semanal</div><div class="mc-val c-lime" id="m-sem">—</div><div class="mc-hint">mensal ÷ 4</div></div>
+        <div class="mc"><div class="mc-lbl">CPA Ideal</div><div class="mc-val" id="m-cpa">—</div><div class="mc-hint">meta de aquisição</div></div>
+        <div class="mc"><div class="mc-lbl">Máx. Conjuntos</div><div class="mc-val" id="m-max">—</div><div class="mc-hint">sem fragmentar</div></div>
+      </div>
+      <div class="vbar-wrap">
+        <div class="vbar-top"><div class="vbar-lbl">Uso de Capacidade</div><div class="vbar-nums" id="vbar-nums">—</div></div>
+        <div class="vbar-track"><div class="vbar-fill ok" id="vbar-fill" style="width:0%"></div></div>
+        <div class="vbar-dots" id="vbar-dots"></div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-ico ico-dim">🔢</div>
+          <div><div class="card-title">Cálculo Detalhado</div><div class="card-sub">Passo a passo da análise</div></div>
+        </div>
+        <div class="card-body" style="padding:0">
+          <table class="bt"><thead><tr><th>Variável</th><th>Fórmula</th><th>Resultado</th></tr></thead>
+          <tbody id="tbl-body"></tbody></table>
+        </div>
+      </div>
+      <div id="alert-box" class="alert-box hidden">
+        <div class="alert-hd"><span>⚠️</span><span class="alert-hd-title" id="alert-hd-title">Alerta</span></div>
+        <div class="alert-body">
+          <p class="alert-txt" id="alert-txt">—</p>
+          <div class="opts">
+            <div class="opt"><div class="opt-n">1</div><div><div class="opt-title" id="opt1-title">—</div><div class="opt-txt" id="opt1-txt">—</div></div></div>
+            <div class="opt"><div class="opt-n">2</div><div><div class="opt-title" id="opt2-title">—</div><div class="opt-txt" id="opt2-txt">—</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mwrap">
+  <div class="card">
+    <div class="card-hd"><div class="card-ico ico-lime">📖</div>
+      <div><div class="card-title">Como funciona o Motor Andrômeda</div><div class="card-sub">Princípios da Meta para estrutura de campanhas em 2025</div></div>
+    </div>
+    <div class="card-body">
+      <div class="method-grid">
+        <div class="mi"><div class="mi-num">1</div><div><h4>Fase de Aprendizado</h4><p>Todo conjunto precisa de <strong style="color:var(--ink)">50 conversões em 7 dias</strong> para estabilizar. Abaixo disso, o algoritmo oscila.</p></div></div>
+        <div class="mi"><div class="mi-num">2</div><div><h4>Consolidação de Sinal</h4><p>Menos conjuntos = mais eventos por conjunto = aprendizado mais rápido e decisões melhores da IA.</p></div></div>
+        <div class="mi"><div class="mi-num">3</div><div><h4>Criativo como Segmentação</h4><p>No Andrômeda, diversidade de criativos <em>substitui</em> segmentação detalhada. Mais anúncios, menos conjuntos.</p></div></div>
+        <div class="mi"><div class="mi-num">4</div><div><h4>Estrutura Simplificada</h4><p>1 campanha → poucos conjuntos Advantage+ ou abertos → múltiplos criativos diversificados. Simples e concentrado.</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- /panel-meta -->
+
+<!-- ═══════════════ PANEL GOOGLE ═══════════════ -->
+<div id="panel-google" class="tab-panel g-panel">
+<div class="wrap">
+  <div>
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-ico ico-gb">🔍</div>
+        <div><div class="card-title">Dados do Negócio</div><div class="card-sub">Rede de Pesquisa com Smart Bidding</div></div>
+      </div>
+      <div class="card-body">
+        <div class="fg">
+          <label class="lbl">Orçamento Mensal</label>
+          <div class="inp-wrap"><span class="pfx">R$</span>
+            <input type="number" id="g-orcamento" class="has-pfx" min="1" step="100" placeholder="5000" oninput="liveG()">
+          </div>
+        </div>
+        <div class="fg">
+          <label class="lbl">Ticket Médio do Produto / Serviço</label>
+          <div class="inp-wrap"><span class="pfx">R$</span>
+            <input type="number" id="g-ticket" class="has-pfx" min="1" step="10" placeholder="500" oninput="liveG()">
+          </div>
+        </div>
+        <div class="fg">
+          <label class="lbl">Meta de CPA <em>— custo por aquisição aceito</em></label>
+          <div class="seg">
+            <button id="g-btn-pct" class="on" onclick="setModeG('pct')">% do Ticket Médio</button>
+            <button id="g-btn-fix" onclick="setModeG('fix')">Valor Fixo em R$</button>
+          </div>
+          <div id="g-pct-group">
+            <div class="rng-row">
+              <input type="range" id="g-cpa-pct" min="5" max="50" value="15" step="1" oninput="syncRangeG();liveG()">
+              <div class="rng-pct" id="g-pct-lbl">15%</div>
+            </div>
+            <div class="chip-hint">CPA calculado: <span class="ch-val" id="g-cpa-display">—</span></div>
+          </div>
+          <div id="g-fix-group" class="hidden">
+            <div class="inp-wrap" style="margin-top:6px"><span class="pfx">R$</span>
+              <input type="number" id="g-cpa-fix" class="has-pfx" min="1" step="1" placeholder="80" oninput="liveG()">
+            </div>
+          </div>
+        </div>
+        <div class="fg">
+          <label class="lbl">Campanhas Desejadas <em>— simultâneas</em></label>
+          <div class="inp-wrap">
+            <input type="number" id="g-camps" min="1" max="30" step="1" placeholder="3" oninput="liveG()" style="padding-right:70px">
+            <span class="sfx">campanhas</span>
+          </div>
+          <div class="info-strip">
+            <span class="is-ico">⚡</span>
+            <div>Budget mínimo por campanha = <strong style="color:var(--gb)">CPA × 3</strong> — multiplicador conservador para não asfixiar o Smart Bidding</div>
+          </div>
+        </div>
+        <button class="btn-cta" onclick="calcularGoogle()">Calcular estrutura →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="results">
+    <div id="g-empty" class="card">
+      <div class="empty-state">
+        <div class="es-icon">🔍</div>
+        <p>Preencha os dados ao lado para ver a análise do Smart Bidding.</p>
+      </div>
+    </div>
+    <div id="g-rc" class="hidden">
+      <div id="g-sbanner" class="sbanner ok">
+        <div class="s-icon" id="g-s-icon">✅</div>
+        <div><div class="s-title" id="g-s-title">—</div><div class="s-desc" id="g-s-desc">—</div></div>
+      </div>
+      <div class="mrow2">
+        <div class="mc"><div class="mc-lbl">Orç. Diário Total</div><div class="mc-val c-gb" id="g-m-daily">—</div><div class="mc-hint">mensal ÷ 30</div></div>
+        <div class="mc"><div class="mc-lbl">CPA Ideal</div><div class="mc-val" id="g-m-cpa">—</div><div class="mc-hint">meta de aquisição</div></div>
+        <div class="mc"><div class="mc-lbl">Máx. Campanhas</div><div class="mc-val" id="g-m-max">—</div><div class="mc-hint">sem travar Smart Bidding</div></div>
+        <div class="mc"><div class="mc-lbl">Conv/Mês (ideal)</div><div class="mc-val" id="g-m-conv">—</div><div class="mc-hint">meta: ≥ 30 por campanha</div></div>
+      </div>
+      <div class="vbar-wrap">
+        <div class="vbar-top"><div class="vbar-lbl">Uso de Capacidade</div><div class="vbar-nums" id="g-vbar-nums">—</div></div>
+        <div class="vbar-track"><div class="vbar-fill ok" id="g-vbar-fill" style="width:0%"></div></div>
+        <div class="vbar-dots" id="g-vbar-dots"></div>
+      </div>
+      <div class="sbhm">
+        <div class="sbhm-top">
+          <div class="sbhm-lbl">Sinal do Smart Bidding — Conv/Mês por Campanha</div>
+          <div class="sbhm-badge ok" id="g-sbhm-badge">—</div>
+        </div>
+        <div class="sbhm-track">
+          <div class="sbhm-fill ok" id="g-sbhm-fill" style="width:0%"></div>
+          <div class="sbhm-marker" id="g-sbhm-marker" data-lbl="← 30 mín." style="left:50%"></div>
+        </div>
+        <div class="sbhm-axis"><span>0</span><span>15</span><span>30</span><span>45</span><span>60+</span></div>
+        <div class="sbhm-scenarios">
+          <div class="sbhm-sc"><div class="sbhm-sc-lbl">Cenário Desejado</div><div class="sbhm-sc-val" id="g-sc-desired">—</div><div class="sbhm-sc-sub" id="g-sc-desired-sub">—</div></div>
+          <div class="sbhm-sc"><div class="sbhm-sc-lbl">Cenário Ideal</div><div class="sbhm-sc-val" id="g-sc-ideal">—</div><div class="sbhm-sc-sub" id="g-sc-ideal-sub">—</div></div>
+        </div>
+        <div class="sbhm-desc" id="g-sbhm-desc">—</div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-ico ico-gg">🔢</div>
+          <div><div class="card-title">Cálculo Detalhado</div><div class="card-sub">Passo a passo da análise</div></div>
+        </div>
+        <div class="card-body" style="padding:0">
+          <table class="bt"><thead><tr><th>Variável</th><th>Fórmula</th><th>Resultado</th></tr></thead>
+          <tbody id="g-tbl-body"></tbody></table>
+        </div>
+      </div>
+      <div id="g-alert-box" class="alert-box-g hidden">
+        <div class="alert-hd-g"><span>⚠️</span><span class="alert-hd-title-g" id="g-alert-hd-title">Alerta</span></div>
+        <div class="alert-body">
+          <p class="alert-txt" id="g-alert-txt">—</p>
+          <div class="opts">
+            <div class="opt"><div class="opt-n-g">1</div><div><div class="opt-title" id="g-opt1-title">—</div><div class="opt-txt" id="g-opt1-txt">—</div></div></div>
+            <div class="opt"><div class="opt-n-g">2</div><div><div class="opt-title" id="g-opt2-title">—</div><div class="opt-txt" id="g-opt2-txt">—</div></div></div>
+            <div class="opt"><div class="opt-n-g">3</div><div><div class="opt-title" id="g-opt3-title">—</div><div class="opt-txt" id="g-opt3-txt">—</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mwrap">
+  <div class="card">
+    <div class="card-hd"><div class="card-ico ico-gb">📖</div>
+      <div><div class="card-title">Como funciona o Smart Bidding — Rede de Pesquisa</div><div class="card-sub">Princípios do Google Ads para estrutura moderna de campanhas</div></div>
+    </div>
+    <div class="card-body">
+      <div class="method-grid">
+        <div class="mi"><div class="mi-num-g">1</div><div><h4>Regra do 3× CPA</h4><p>O orçamento diário por campanha deve ser <strong style="color:var(--ink)">no mínimo 3× o CPA desejado</strong>. Abaixo disso, o algoritmo oscila entre CPAs altíssimos e zero tráfego.</p></div></div>
+        <div class="mi"><div class="mi-num-g">2</div><div><h4>30 Conv/Mês por Campanha</h4><p>O Smart Bidding exige <strong style="color:var(--ink)">mínimo 30 conversões/mês</strong> por campanha para ter confiança estatística. Abaixo disso, os lances ficam erráticos.</p></div></div>
+        <div class="mi"><div class="mi-num-g">3</div><div><h4>STAGs em vez de SKAGs</h4><p>Use <strong style="color:var(--ink)">Single Theme Ad Groups</strong> por tema amplo. Consolida sinal e acelera o aprendizado dentro de menos campanhas.</p></div></div>
+        <div class="mi"><div class="mi-num-g">4</div><div><h4>Ampla + Smart Bidding</h4><p><strong style="color:var(--ink)">Correspondência ampla + Smart Bidding</strong> substitui campanhas separadas por tipo de correspondência, concentrando volume numa estrutura única.</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- /panel-google -->
+
+<div class="page-footer">
+  meta: 50 conv / 7 dias por conjunto &nbsp;·&nbsp; google: orçamento ≥ 3× cpa / 30 conv mensais por campanha &nbsp;·&nbsp; 2025
+</div>
+
+<script>
+/* ── TAB SWITCHING ── */
+function switchTab(t){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+t).classList.add('active');
+  document.getElementById('tab-'+t).classList.add('active');
+  const pill=document.getElementById('tab-pill');
+  if(pill) pill.style.left=t==='meta'?'4px':'calc(50%)';
+}
+
+/* ── SHARED UTILS ── */
+function pf(id){return parseFloat(document.getElementById(id).value)||0}
+function pi(id){return parseInt(document.getElementById(id).value)||0}
+function fmt(n){return n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmtR(n){return'R$ '+fmt(n)}
+function fmtN(n){return Math.round(n).toLocaleString('pt-BR')}
+
+function renderDots(containerId,desired,maxVal,colorOk,colorWarn){
+  const el=document.getElementById(containerId);el.innerHTML='';
+  const total=Math.max(desired,maxVal);
+  if(total<=16){
+    for(let i=1;i<=total;i++){
+      const d=document.createElement('div');
+      if(i<=desired&&i<=maxVal){d.className='dot-slot dot-ok';d.textContent='✓'}
+      else if(i<=desired&&i>maxVal){d.className='dot-slot dot-warn';d.textContent='✗'}
+      else{d.className='dot-slot dot-avail';d.textContent='○'}
+      el.appendChild(d);
+    }
+    const lg=document.createElement('div');
+    lg.style.cssText='width:100%;font-size:10px;color:var(--t3);margin-top:4px;display:flex;gap:12px;flex-wrap:wrap';
+    if(desired<=maxVal) lg.innerHTML=`<span><span style="color:var(${colorOk})">✓</span> Suportados</span><span><span style="color:var(--t3)">○</span> Capacidade disponível</span>`;
+    else lg.innerHTML=`<span><span style="color:var(${colorOk})">✓</span> Suportados</span><span><span style="color:var(${colorWarn})">✗</span> Sem orçamento suficiente</span>`;
+    el.appendChild(lg);
+  } else {
+    el.innerHTML=`<div style="font-size:12px;color:var(--t2)">Capacidade: ${maxVal} · Desejados: ${desired}</div>`;
+  }
+}
+
+/* ════════════════════════════════════
+   META ADS CALCULATOR
+════════════════════════════════════ */
+let cpaMode='pct';
+function setMode(m){
+  cpaMode=m;
+  document.getElementById('btn-pct').classList.toggle('on',m==='pct');
+  document.getElementById('btn-fix').classList.toggle('on',m==='fix');
+  document.getElementById('pct-group').classList.toggle('hidden',m!=='pct');
+  document.getElementById('fix-group').classList.toggle('hidden',m!=='fix');
+  live();
+}
+function syncRange(){
+  const v=document.getElementById('cpa-pct').value;
+  document.getElementById('pct-lbl').textContent=v+'%';
+  updateCpaDisplay();
+}
+function updateCpaDisplay(){
+  const t=pf('ticket'),p=pf('cpa-pct');
+  document.getElementById('cpa-display').textContent=(t&&p)?fmtR(t*p/100):'—';
+}
+function getCPA(){
+  if(cpaMode==='pct'){const t=pf('ticket'),p=pf('cpa-pct');return(t&&p)?t*p/100:null}
+  const v=pf('cpa-fix');return v>0?v:null;
+}
+function live(){
+  updateCpaDisplay();
+  const orc=pf('orcamento'),cpa=getCPA(),prod=pi('produtos');
+  if(orc>0&&cpa>0&&prod>0) calcular(true);
+}
+function calcular(silent){
+  const orc=pf('orcamento'),ticket=pf('ticket'),cpa=getCPA(),prod=pi('produtos');
+  if(!silent){
+    if(!orc){alert('Informe o orçamento mensal.');return}
+    if(!cpa){alert('Informe o CPA desejado.');return}
+    if(!prod){alert('Informe a quantidade de conjuntos.');return}
+  }
+  if(!orc||!cpa||!prod) return;
+  const sem=orc/4,custoConj=cpa*50,maxConj=Math.floor(sem/custoConj);
+  const frag=prod>maxConj,zero=maxConj===0;
+  document.getElementById('empty').classList.add('hidden');
+  const rc=document.getElementById('rc');rc.classList.remove('hidden');
+  if(!silent)rc.classList.add('fadein');
+  const banner=document.getElementById('sbanner');
+  if(zero){banner.className='sbanner block';document.getElementById('s-icon').textContent='🚫';
+    document.getElementById('s-title').textContent='Orçamento Insuficiente para qualquer conjunto';
+    document.getElementById('s-desc').textContent=`Com ${fmtR(sem)}/semana, o budget não cobre a fase de aprendizado. CPA viável para 1 conjunto: ${fmtR(sem/50)}.`;
+  } else if(frag){banner.className='sbanner warn';document.getElementById('s-icon').textContent='⚠️';
+    document.getElementById('s-title').textContent=`Orçamento Fragmentado — ${prod} desejados, máximo ${maxConj}`;
+    document.getElementById('s-desc').textContent=`Rodar ${prod} conjuntos vai diluir o sinal e impedir que qualquer um saia da fase de aprendizado de forma consistente.`;
+  } else {banner.className='sbanner ok';document.getElementById('s-icon').textContent='✅';
+    document.getElementById('s-title').textContent=`Estrutura Viável — ${prod} de ${maxConj} conjunt${maxConj===1?'o':'os'} disponíveis`;
+    document.getElementById('s-desc').textContent=`Orçamento suporta até ${maxConj} conjunto${maxConj===1?'':'s'} na fase de aprendizado. Com ${prod}, há margem de segurança${prod===maxConj?' (limite exato — evite edições frequentes)':''}.`;
+  }
+  document.getElementById('m-sem').textContent=fmtR(sem);
+  document.getElementById('m-cpa').textContent=fmtR(cpa);
+  const mMax=document.getElementById('m-max');
+  mMax.textContent=maxConj+(maxConj===1?' conjunto':' conjuntos');
+  mMax.className='mc-val '+(zero?'c-red':frag?'c-yellow':'c-green');
+  const pctBar=zero?100:Math.min((prod/maxConj)*100,100);
+  const fill=document.getElementById('vbar-fill');fill.style.width=pctBar+'%';
+  fill.className='vbar-fill '+(frag||zero?'warn':'ok');
+  document.getElementById('vbar-nums').textContent=prod+' / '+maxConj+' conjuntos';
+  renderDots('vbar-dots',prod,maxConj,'--green','--red');
+  const pctVal=cpaMode==='pct'?document.getElementById('cpa-pct').value:null;
+  const rows=[
+    ['Orçamento Mensal','(entrada)','R$ '+fmt(orc),''],
+    ['Orçamento Semanal','Mensal ÷ 4','R$ '+fmt(sem),''],
+  ];
+  if(ticket&&pctVal) rows.push(['Ticket Médio','(entrada)','R$ '+fmt(ticket),'']);
+  if(pctVal) rows.push(['Margem CPA','(entrada)',pctVal+'% do ticket','']);
+  rows.push(['CPA Ideal',pctVal?fmtR(ticket)+' × '+pctVal+'%':'(entrada)','R$ '+fmt(cpa),'']);
+  rows.push(['Conv. necessárias / conjunto','exigência Meta','50 por 7 dias','']);
+  rows.push(['Orçamento mínimo / conjunto (sem.)','CPA × 50','R$ '+fmt(custoConj),'hl']);
+  rows.push(['Máximo conjuntos suportados','Semanal ÷ Mín./Conj.',maxConj+' conjunto'+(maxConj===1?'':'s'),zero?'hlr':frag?'hlr':'hl2']);
+  rows.push(['Conjuntos desejados','(entrada)',prod+' conjunto'+(prod===1?'':'s'),frag?'hlr':'hl2']);
+  document.getElementById('tbl-body').innerHTML=rows.map(([l,f,v,cls])=>
+    `<tr class="${cls}"><td>${l}</td><td class="formula">${f}</td><td>${v}</td></tr>`).join('');
+  const ab=document.getElementById('alert-box');
+  if(zero){
+    ab.classList.remove('hidden');
+    document.getElementById('alert-hd-title').textContent='Budget Insuficiente';
+    document.getElementById('alert-txt').innerHTML=`CPA de <strong>${fmtR(cpa)}</strong> → custo mínimo semanal para 1 conjunto: <strong>${fmtR(custoConj)}</strong>. Budget semanal disponível: <strong>${fmtR(sem)}</strong>.`;
+    document.getElementById('opt1-title').textContent='Aumentar o Orçamento';
+    document.getElementById('opt1-txt').innerHTML=`Para ${prod} conjunto${prod===1?'':'s'}: mínimo <strong>${fmtR(custoConj*4*prod)}/mês</strong>. Para 1 conjunto: <strong>${fmtR(custoConj*4)}/mês</strong>.`;
+    document.getElementById('opt2-title').textContent='Reduzir o CPA Meta';
+    document.getElementById('opt2-txt').innerHTML=`Com ${fmtR(sem)}/semana para ${prod} conjunto${prod===1?'':'s'}, o CPA máximo viável seria <strong>${fmtR(sem/(50*prod))}</strong>.`;
+  } else if(frag){
+    ab.classList.remove('hidden');
+    document.getElementById('alert-hd-title').textContent='Orçamento Fragmentado';
+    const convSem=fmt(sem/prod/cpa);
+    document.getElementById('alert-txt').innerHTML=`Budget suporta <strong>${maxConj} conjunto${maxConj===1?'':'s'}</strong>. Com ${prod} conjuntos, cada um recebe em média <strong>${convSem} conv/semana</strong> (meta: 50). Resultado: instabilidade crônica, CPAs imprevisíveis e fase de aprendizado permanente.`;
+    document.getElementById('opt1-title').textContent=`Focar nos ${maxConj} Produto${maxConj===1?'':'s'} Core`;
+    document.getElementById('opt1-txt').innerHTML=`Rode apenas os <strong>${maxConj} produto${maxConj===1?'':'s'}</strong> com maior margem ou volume histórico. Após estabilizar, escale +20% a cada 7 dias para abrir espaço gradualmente.`;
+    document.getElementById('opt2-title').textContent='Mesma Campanha com ABO — Todos os Produtos';
+    const cpaABO=sem/prod/50;
+    document.getElementById('opt2-txt').innerHTML=`1 campanha com ${prod} conjuntos em ABO, <strong>${fmtR(sem/prod)}/semana</strong> cada. CPA implícito: <strong>${fmtR(cpaABO)}</strong> — ${cpaABO<=cpa?`<strong style="color:var(--green)">dentro da meta ✓</strong>. Pode funcionar, mas evite edições frequentes durante o aprendizado.`:`<strong style="color:var(--red)">acima da meta ✗</strong>. Conjuntos provavelmente não sairão da fase de aprendizado de forma confiável.`}`;
+  } else {
+    ab.classList.add('hidden');
+  }
+}
+
+/* ════════════════════════════════════
+   GOOGLE ADS CALCULATOR
+════════════════════════════════════ */
+let cpaModeG='pct';
+function setModeG(m){
+  cpaModeG=m;
+  document.getElementById('g-btn-pct').classList.toggle('on',m==='pct');
+  document.getElementById('g-btn-fix').classList.toggle('on',m==='fix');
+  document.getElementById('g-pct-group').classList.toggle('hidden',m!=='pct');
+  document.getElementById('g-fix-group').classList.toggle('hidden',m!=='fix');
+  liveG();
+}
+function syncRangeG(){
+  const v=document.getElementById('g-cpa-pct').value;
+  document.getElementById('g-pct-lbl').textContent=v+'%';
+  updateCpaDisplayG();
+}
+function updateCpaDisplayG(){
+  const t=pf('g-ticket'),p=pf('g-cpa-pct');
+  document.getElementById('g-cpa-display').textContent=(t&&p)?fmtR(t*p/100):'—';
+}
+function getCPAG(){
+  if(cpaModeG==='pct'){const t=pf('g-ticket'),p=pf('g-cpa-pct');return(t&&p)?t*p/100:null}
+  const v=pf('g-cpa-fix');return v>0?v:null;
+}
+function liveG(){
+  updateCpaDisplayG();
+  const orc=pf('g-orcamento'),cpa=getCPAG(),camps=pi('g-camps');
+  if(orc>0&&cpa>0&&camps>0) calcularGoogle(true);
+}
+function calcularGoogle(silent){
+  const orc=pf('g-orcamento'),ticket=pf('g-ticket'),cpa=getCPAG(),camps=pi('g-camps');
+  if(!silent){
+    if(!orc){alert('Informe o orçamento mensal.');return}
+    if(!cpa){alert('Informe o CPA desejado.');return}
+    if(!camps){alert('Informe a quantidade de campanhas.');return}
+  }
+  if(!orc||!cpa||!camps) return;
+  const MULT=3,CONV_MIN=30;
+  const daily=orc/30,minDay=cpa*MULT,maxCamps=Math.floor(daily/minDay);
+  const frag=camps>maxCamps,zero=maxCamps===0;
+  const convDesired=zero?0:(daily/camps/cpa)*30;
+  const convIdeal=maxCamps>0?(daily/maxCamps/cpa)*30:0;
+  document.getElementById('g-empty').classList.add('hidden');
+  const grc=document.getElementById('g-rc');grc.classList.remove('hidden');
+  if(!silent)grc.classList.add('fadein');
+  const banner=document.getElementById('g-sbanner');
+  if(zero){banner.className='sbanner block';document.getElementById('g-s-icon').textContent='🚫';
+    document.getElementById('g-s-title').textContent='Orçamento Insuficiente para Smart Bidding';
+    document.getElementById('g-s-desc').textContent=`Com ${fmtR(daily)}/dia, o budget não alcança o mínimo de ${fmtR(minDay)}/dia para 1 campanha. CPA máximo viável: ${fmtR(daily/MULT)}.`;
+  } else if(frag){banner.className='sbanner warn';document.getElementById('g-s-icon').textContent='⚠️';
+    document.getElementById('g-s-title').textContent=`Smart Bidding Asfixiado — ${camps} desejadas, máximo ${maxCamps}`;
+    document.getElementById('g-s-desc').textContent=`Com ${camps} campanhas, cada uma recebe ${fmtR(daily/camps)}/dia — abaixo do mínimo de ${fmtR(minDay)}/dia (3× CPA). O algoritmo não tem fôlego para explorar e aprender.`;
+  } else {banner.className='sbanner ok';document.getElementById('g-s-icon').textContent='✅';
+    document.getElementById('g-s-title').textContent=`Estrutura Viável — ${camps} de ${maxCamps} campanha${maxCamps===1?'':'s'} disponíveis`;
+    document.getElementById('g-s-desc').textContent=`Orçamento suporta até ${maxCamps} campanha${maxCamps===1?'':'s'} com Smart Bidding ativo. Com ${camps}, o algoritmo tem fôlego para aprender${camps===maxCamps?' (limite exato — não adicione campanhas sem ampliar o budget)':''}.`;
+  }
+  document.getElementById('g-m-daily').textContent=fmtR(daily);
+  document.getElementById('g-m-cpa').textContent=fmtR(cpa);
+  const mMax=document.getElementById('g-m-max');
+  mMax.textContent=maxCamps+(maxCamps===1?' campanha':' campanhas');
+  mMax.className='mc-val '+(zero?'c-gr':frag?'c-gy':'c-gg');
+  const mConv=document.getElementById('g-m-conv');
+  mConv.textContent=fmtN(convIdeal)+' conv';
+  mConv.className='mc-val '+(convIdeal>=CONV_MIN?'c-gg':convIdeal>=CONV_MIN*.5?'c-gy':'c-gr');
+  const pctBar=zero?100:Math.min((camps/maxCamps)*100,100);
+  const gfill=document.getElementById('g-vbar-fill');gfill.style.width=pctBar+'%';
+  gfill.className='vbar-fill '+(frag||zero?'warn':'ok');
+  document.getElementById('g-vbar-nums').textContent=camps+' / '+maxCamps+' campanhas';
+  renderDots('g-vbar-dots',camps,maxCamps,'--gg','--gr');
+  const maxDisplay=CONV_MIN*2;
+  const desiredPct=Math.min((convDesired/maxDisplay)*100,100);
+  const sbFill=document.getElementById('g-sbhm-fill');
+  sbFill.style.width=desiredPct+'%';
+  const health=convDesired>=CONV_MIN?'ok':convDesired>=CONV_MIN*.5?'warn':'bad';
+  sbFill.className='sbhm-fill '+health;
+  document.getElementById('g-sbhm-marker').style.left='50%';
+  const badge=document.getElementById('g-sbhm-badge');
+  if(health==='ok'){badge.textContent='✓ Sinal Adequado';badge.className='sbhm-badge ok'}
+  else if(health==='warn'){badge.textContent='⚠ Sinal Baixo';badge.className='sbhm-badge warn'}
+  else{badge.textContent='✗ Sinal Crítico';badge.className='sbhm-badge bad'}
+  const dEl=document.getElementById('g-sc-desired');
+  dEl.textContent=fmtN(convDesired)+' conv/mês';
+  dEl.style.color=convDesired>=CONV_MIN?'var(--gg)':convDesired>=CONV_MIN*.5?'var(--gy)':'var(--gr)';
+  document.getElementById('g-sc-desired-sub').textContent=camps+' campanha'+(camps===1?'':'s')+' desejada'+(camps===1?'':'s');
+  const iEl=document.getElementById('g-sc-ideal');
+  if(maxCamps>0){
+    iEl.textContent=fmtN(convIdeal)+' conv/mês';
+    iEl.style.color=convIdeal>=CONV_MIN?'var(--gg)':convIdeal>=CONV_MIN*.5?'var(--gy)':'var(--gr)';
+    document.getElementById('g-sc-ideal-sub').textContent=maxCamps+' campanha'+(maxCamps===1?'':'s')+' (máximo suportado)';
+  } else {
+    iEl.textContent='—';iEl.style.color='var(--t3)';
+    document.getElementById('g-sc-ideal-sub').textContent='Budget insuficiente';
+  }
+  document.getElementById('g-sbhm-desc').innerHTML=convDesired>=CONV_MIN
+    ?`<strong>Sinal adequado</strong>: com ${fmtR(daily/camps)}/dia por campanha, o Smart Bidding projeta ≈<strong>${fmtN(convDesired)} conv/mês</strong> por campanha — acima das 30 necessárias. O algoritmo tem dados para otimizar lances com confiança estatística.`
+    :convDesired>=CONV_MIN*.5
+      ?`<strong>Sinal abaixo do mínimo</strong>: ${fmtR(daily/camps)}/dia por campanha projeta ≈<strong>${fmtN(convDesired)} conv/mês</strong>. Abaixo das 30 necessárias, o Smart Bidding vai oscilar — considere reduzir o número de campanhas.`
+      :`<strong>Sinal crítico</strong>: ${fmtR(daily/camps)}/dia projeta apenas ≈<strong>${fmtN(convDesired)} conv/mês</strong> por campanha. O Smart Bidding não terá dados para aprender — CPAs altíssimos ou volume próximo a zero.`;
+  const pctVal=cpaModeG==='pct'?document.getElementById('g-cpa-pct').value:null;
+  const grows=[
+    ['Orçamento Mensal','(entrada)','R$ '+fmt(orc),''],
+    ['Orçamento Diário Total','Mensal ÷ 30','R$ '+fmt(daily),''],
+  ];
+  if(ticket&&pctVal) grows.push(['Ticket Médio','(entrada)','R$ '+fmt(ticket),'']);
+  if(pctVal) grows.push(['Margem CPA','(entrada)',pctVal+'% do ticket','']);
+  grows.push(['CPA Ideal',pctVal?fmtR(ticket)+' × '+pctVal+'%':'(entrada)','R$ '+fmt(cpa),'']);
+  grows.push(['Multiplicador Smart Bidding','conservador (3×)',''+MULT+'× o CPA Ideal','']);
+  grows.push(['Orçamento mínimo / campanha / dia','CPA × '+MULT,'R$ '+fmt(minDay),'hlg']);
+  grows.push(['Máximo de campanhas suportadas','Diário ÷ Mín./Camp.',maxCamps+' campanha'+(maxCamps===1?'':'s'),zero?'hlrg':frag?'hlrg':'hl2g']);
+  grows.push(['Conv. mínimas / campanha / mês','exigência Smart Bidding',''+CONV_MIN+' conversões','']);
+  const dCls=convDesired>=CONV_MIN?'hl2g':convDesired>=CONV_MIN*.5?'hly':'hlrg';
+  grows.push(['Conv. projetadas — cenário desejado','(Diário/camps÷CPA)×30',fmtN(convDesired)+' conv/mês cada',dCls]);
+  if(maxCamps>0){
+    const iCls=convIdeal>=CONV_MIN?'hl2g':'hly';
+    grows.push(['Conv. projetadas — cenário ideal','(Diário/máx÷CPA)×30',fmtN(convIdeal)+' conv/mês cada',iCls]);
+  }
+  grows.push(['Campanhas desejadas','(entrada)',camps+' campanha'+(camps===1?'':'s'),frag?'hlrg':'hl2g']);
+  document.getElementById('g-tbl-body').innerHTML=grows.map(([l,f,v,cls])=>
+    `<tr class="${cls}"><td>${l}</td><td class="formula">${f}</td><td>${v}</td></tr>`).join('');
+  const gab=document.getElementById('g-alert-box');
+  if(zero){
+    gab.classList.remove('hidden');
+    document.getElementById('g-alert-hd-title').textContent='Budget Insuficiente para Smart Bidding';
+    document.getElementById('g-alert-txt').innerHTML=`CPA de <strong>${fmtR(cpa)}</strong> → orçamento mínimo diário por campanha: <strong>${fmtR(minDay)}</strong> (3× CPA). Budget diário disponível: <strong>${fmtR(daily)}</strong>. O Smart Bidding não terá orçamento para explorar variações de lance.`;
+    document.getElementById('g-opt1-title').textContent='Aumentar o Orçamento';
+    document.getElementById('g-opt1-txt').innerHTML=`Para ${camps} campanha${camps===1?'':'s'}: mínimo <strong>${fmtR(minDay*30*camps)}/mês</strong>. Para 1 campanha: <strong>${fmtR(minDay*30)}/mês</strong>.`;
+    document.getElementById('g-opt2-title').textContent='Reduzir o CPA Meta';
+    document.getElementById('g-opt2-txt').innerHTML=`Com ${fmtR(daily)}/dia e 1 campanha, o CPA máximo viável seria <strong>${fmtR(daily/MULT)}</strong>. Revise a margem ou o ticket médio.`;
+    document.getElementById('g-opt3-title').textContent='1 Campanha Única com STAGs';
+    document.getElementById('g-opt3-txt').innerHTML=`Concentre todos os produtos/serviços em <strong>1 campanha</strong> com ad groups por tema (STAGs). Todo o budget vai para um único ponto — maximizando o sinal do Smart Bidding com o orçamento disponível.`;
+  } else if(frag){
+    gab.classList.remove('hidden');
+    document.getElementById('g-alert-hd-title').textContent='Smart Bidding Asfixiado';
+    document.getElementById('g-alert-txt').innerHTML=`Com ${fmtR(daily)}/dia e ${camps} campanhas, cada uma recebe <strong>${fmtR(daily/camps)}/dia</strong> — abaixo do mínimo de <strong>${fmtR(minDay)}/dia</strong> (3× CPA). Projeção: apenas <strong>≈${fmtN(convDesired)} conv/mês</strong> por campanha (meta: ${CONV_MIN}). O algoritmo oscilará entre CPAs altíssimos e períodos sem volume.`;
+    document.getElementById('g-opt1-title').textContent=`STAGs — Consolidar em ${maxCamps} Campanha${maxCamps===1?'':'s'} Temática${maxCamps===1?'':'s'}`;
+    document.getElementById('g-opt1-txt').innerHTML=`Em vez de ${camps} campanhas por produto, crie <strong>${maxCamps} campanha${maxCamps===1?'':'s'}</strong> com múltiplos ad groups por tema (STAGs). Cada campanha recebe <strong>${fmtR(daily/maxCamps)}/dia</strong> e projeta ≈<strong>${fmtN(convIdeal)} conv/mês</strong>. Estrutura interna: ad groups por intenção (ex: "Consulta + Agendamento" vs "Preço + Comparação").`;
+    document.getElementById('g-opt2-title').textContent=`Focar nos ${maxCamps} Produto${maxCamps===1?'':'s'} Core`;
+    document.getElementById('g-opt2-txt').innerHTML=`Priorize os <strong>${maxCamps} produto${maxCamps===1?'':'s'}</strong> com maior volume histórico ou margem. Após atingir 30+ conv/mês por campanha, escale o budget <strong>+20% a cada 7 dias</strong> para abrir espaço gradual para novos produtos.`;
+    document.getElementById('g-opt3-title').textContent='Correspondência Ampla + Smart Bidding em 1 Campanha';
+    const conv1camp=Math.round((daily/cpa)*30);
+    document.getElementById('g-opt3-txt').innerHTML=`Unifique tudo em <strong>1 campanha</strong> com palavras-chave em <strong>correspondência ampla</strong> + Smart Bidding. Elimina a fragmentação por tipo de correspondência — o algoritmo explora variações com budget concentrado. Projeção com 1 campanha: <strong>≈${fmtN(conv1camp)} conv/mês</strong> ${conv1camp>=CONV_MIN?'<strong style="color:var(--gg)">acima do mínimo ✓</strong>':'— avalie com histórico real de CPC da conta'}.`;
+  } else {
+    gab.classList.add('hidden');
+  }
+}
+
+/* INIT */
+syncRange();
+syncRangeG();
+</script>
+</body>
+</html>
